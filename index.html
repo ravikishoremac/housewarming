@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Housewarming Invitation – Macharla Family</title>
+<meta property="og:title" content="Housewarming Invitation – Macharla Family">
+<meta property="og:description" content="Prasad &amp; Srilakshmi Saraswathi invite you to our Gruhapravesam on 15 February 2027">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Noto+Serif+Telugu:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#f4c95d;--deep:#4a0d1a;--maroon:#7a1428;--cream:#fff4dc}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#1c0509;overflow:hidden;font-family:'Cormorant Garamond',Georgia,serif;color:var(--cream)}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(ellipse at 50% 30%,#8a1a30 0%,#4a0d1a 55%,#1c0509 100%)}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.frame{position:absolute;inset:14px;border:2px solid var(--gold);border-radius:18px;pointer-events:none;
+  box-shadow:inset 0 0 40px rgba(244,201,93,.25),0 0 30px rgba(244,201,93,.2)}
+.frame:before{content:"";position:absolute;inset:7px;border:1px solid rgba(244,201,93,.5);border-radius:12px}
+.scene{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:48px 28px;opacity:0;visibility:hidden;transition:opacity 1.1s ease}
+.scene.on{opacity:1;visibility:visible}
+.scene>*{opacity:0;transform:translateY(24px);transition:opacity 1.2s ease,transform 1.2s ease}
+.scene.on>*{opacity:1;transform:none}
+.scene.on>*:nth-child(2){transition-delay:.5s}.scene.on>*:nth-child(3){transition-delay:1.1s}
+.scene.on>*:nth-child(4){transition-delay:1.7s}.scene.on>*:nth-child(5){transition-delay:2.3s}
+.om{font-size:clamp(70px,16vw,120px);color:var(--gold);text-shadow:0 0 30px rgba(244,201,93,.7)}
+.tel{font-family:'Noto Serif Telugu',serif;color:var(--gold);font-size:clamp(26px,6vw,44px);line-height:1.5}
+.title{font-family:'Cinzel Decorative',serif;color:var(--gold);font-size:clamp(30px,7.5vw,64px);line-height:1.2;
+  text-shadow:0 0 24px rgba(244,201,93,.5);margin:8px 0}
+.big{font-size:clamp(26px,6vw,46px);margin:6px 0}
+.sm{font-size:clamp(18px,3.6vw,26px);font-style:italic;opacity:.9;margin:6px 0}
+.names{font-family:'Cinzel Decorative',serif;font-size:clamp(22px,5.2vw,40px);color:var(--gold);line-height:1.5}
+.amp{font-size:.8em;color:var(--cream)}
+.date{display:flex;gap:18px;align-items:center;justify-content:center;margin:14px 0}
+.date .d{font-family:'Cinzel Decorative',serif;font-size:clamp(70px,18vw,140px);color:var(--gold);line-height:1;text-shadow:0 0 30px rgba(244,201,93,.6)}
+.date .m{font-size:clamp(22px,5vw,38px);text-align:left;line-height:1.3}
+.rule{width:min(260px,60vw);height:2px;margin:14px auto;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.diya{font-size:clamp(50px,12vw,84px);filter:drop-shadow(0 0 18px #ffb000);animation:fl 2s ease-in-out infinite}
+@keyframes fl{50%{transform:scale(1.08) rotate(-2deg);filter:drop-shadow(0 0 28px #ffd54a)}}
+#start{position:absolute;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:18px;background:radial-gradient(ellipse at center,#7a1428,#1c0509);cursor:pointer;text-align:center;padding:30px;transition:opacity .8s}
+#start.hide{opacity:0;pointer-events:none}
+#start button{font-family:inherit;font-size:22px;padding:14px 38px;border-radius:40px;border:2px solid var(--gold);
+  background:rgba(244,201,93,.15);color:var(--gold);cursor:pointer;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 28px rgba(244,201,93,.6)}}
+#ui{position:absolute;top:26px;right:30px;z-index:10;display:flex;gap:10px}
+#ui button,.again{font-family:inherit;background:rgba(0,0,0,.35);border:1px solid var(--gold);color:var(--gold);
+  border-radius:20px;padding:6px 14px;font-size:16px;cursor:pointer}
+#bar{position:absolute;left:34px;right:34px;bottom:28px;height:3px;background:rgba(255,255,255,.15);border-radius:3px;z-index:10}
+#bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:3px}
+.links{display:flex;gap:10px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.again{text-decoration:none;font-size:18px;padding:8px 18px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div class="frame"></div>
+
+  <div id="start">
+    <div class="diya">🪔</div>
+    <div class="tel">గృహప్రవేశ ఆహ్వానం</div>
+    <div class="sm">A special invitation from the Macharla family</div>
+    <button id="go">▶ Open Invitation</button>
+    <div class="sm" style="font-size:16px">(tap to play with sound)</div>
+  </div>
+
+  <div id="ui"><button id="mute">🔊</button></div>
+  <div id="bar"><i></i></div>
+  <div id="scenes"></div>
+</div>
+
+<script>
+/* ===================== EDIT THESE LATER ===================== */
+const CONFIG = {
+  family:   "Macharla",
+  hosts:    ["Prasad", "Srilakshmi Saraswathi"],
+  eventTelugu: "గృహప్రవేశం",
+  eventName:   "Gruhapravesam",
+  eventSub:    "House Warming Ceremony",
+  day:  "15",
+  month:"February",
+  year: "2027",
+  weekday: "Monday",
+  time:  "Time: to be announced",     // e.g. "10:30 AM onwards"
+  venue: "Venue: to be announced",     // e.g. "Our new home, Hyderabad"
+  musicFile: ""                        // optional: "music.mp3" to use your own song instead of built-in music
+};
+/* ============================================================ */
+
+const C = CONFIG;
+const scenes = [
+ {d:5200, h:`<div class="om">ॐ</div><div class="tel">శ్రీ గణేశాయ నమః</div><div class="sm">With the divine blessings of God</div>`},
+ {d:5600, h:`<div class="sm">The ${C.family} Family</div><div class="rule"></div><div class="names">${C.hosts[0]}<br><span class="amp">&amp;</span><br>${C.hosts[1]}</div><div class="sm">joyfully invite you</div>`},
+ {d:6200, h:`<div class="diya">🪔</div><div class="tel">${C.eventTelugu}</div><div class="title">${C.eventName}</div><div class="big">${C.eventSub}</div>`},
+ {d:6400, h:`<div class="sm">Save the date</div><div class="date"><div class="d">${C.day}</div><div class="m">${C.month}<br>${C.year}</div></div><div class="big">${C.weekday}</div>`},
+ {d:5600, h:`<div class="sm">Muhurtham details</div><div class="rule"></div><div class="big">${C.time}</div><div class="big">${C.venue}</div><div class="sm">Exact details will be shared soon</div>`},
+ {d:7000, final:true, h:`<div class="tel">మీ రాక మా ఆనందం</div><div class="big">Your presence will make our new home complete</div><div class="sm">Please come with family &amp; friends to bless us</div><div class="names" style="font-size:clamp(20px,4.6vw,34px)">${C.hosts[0]} &amp; ${C.hosts[1]}<br>${C.family} Family</div><div class="links"><a class="again" href="#" id="replay">↻ Replay</a><a class="again" id="wa" target="_blank" rel="noopener">Share on WhatsApp</a></div>`}
+];
+const root=document.getElementById('scenes');
+scenes.forEach(s=>{const e=document.createElement('div');e.className='scene';e.innerHTML=s.h;root.appendChild(e);s.el=e;});
+document.getElementById('wa').href='https://wa.me/?text='+encodeURIComponent(
+ `🪔 You are invited to the ${C.eventName} (Housewarming) of ${C.hosts.join(' & ')} ${C.family} on ${C.day} ${C.month} ${C.year}. Watch the invitation: `+location.href);
+
+/* ---------- timeline ---------- */
+const bar=document.querySelector('#bar i');
+let idx=-1,timer=null,total=scenes.reduce((a,s)=>a+s.d,0),t0=0,raf=null;
+function show(i){scenes.forEach((s,k)=>s.el.classList.toggle('on',k===i));}
+function next(){
+  idx++; if(idx>=scenes.length){idx=scenes.length-1;return;}
+  show(idx);
+  if(!scenes[idx].final) timer=setTimeout(next,scenes[idx].d);
+}
+function tick(){
+  const el=performance.now()-t0; bar.style.width=Math.min(100,el/total*100)+'%';
+  if(el<total) raf=requestAnimationFrame(tick);
+}
+function play(){clearTimeout(timer);cancelAnimationFrame(raf);idx=-1;t0=performance.now();tick();next();}
+document.getElementById('replay').onclick=e=>{e.preventDefault();play();};
+
+/* ---------- music ---------- */
+let ctx,master,muted=false,fileAudio=null,sched=null;
+function startMusic(){
+  if(C.musicFile){fileAudio=new Audio(C.musicFile);fileAudio.loop=true;fileAudio.volume=.7;fileAudio.play().catch(()=>{});return;}
+  ctx=new (window.AudioContext||window.webkitAudioContext)();
+  master=ctx.createGain();master.gain.value=.55;
+  const dl=ctx.createDelay(1.5);dl.delayTime.value=.42;
+  const fb=ctx.createGain();fb.gain.value=.42;
+  const wet=ctx.createGain();wet.gain.value=.5;
+  dl.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
+  master.connect(ctx.destination);
+  const bus=ctx.createGain();bus.connect(master);bus.connect(dl);
+  /* tanpura-like drone */
+  [[130.81,.07],[196,.05],[261.63,.025],[65.41,.06]].forEach(([f,g],i)=>{
+    const o=ctx.createOscillator();o.type=i==2?'triangle':'sine';o.frequency.value=f;
+    const gn=ctx.createGain();gn.gain.value=g;
+    const lfo=ctx.createOscillator();lfo.frequency.value=.15+i*.07;
+    const lg=ctx.createGain();lg.gain.value=g*.5;lfo.connect(lg);lg.connect(gn.gain);
+    o.connect(gn);gn.connect(master);o.start();lfo.start();
+  });
+  /* melody (C major pentatonic, Shehnai/veena-ish pluck) */
+  const sc=[261.63,293.66,329.63,392,440,523.25,587.33,659.25,783.99];
+  const phrase=[2,4,5,4,2,3,1,0, 2,4,5,7,5,4,3,2, 4,5,7,8,7,5,4,2, 3,2,1,0,1,2,0,-1];
+  let step=0,nextT=ctx.currentTime+.3;const beat=.62;
+  function pluck(f,t,len,vol){
+    const o=ctx.createOscillator();o.type='triangle';o.frequency.value=f;
+    const o2=ctx.createOscillator();o2.type='sine';o2.frequency.value=f*2;
+    const g=ctx.createGain();g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(vol,t+.02);
+    g.gain.exponentialRampToValueAtTime(.0008,t+len);
+    const g2=ctx.createGain();g2.gain.value=.25;
+    o.connect(g);o2.connect(g2);g2.connect(g);g.connect(bus);
+    o.start(t);o2.start(t);o.stop(t+len+.1);o2.stop(t+len+.1);
+  }
+  sched=setInterval(()=>{
+    while(nextT<ctx.currentTime+.6){
+      const n=phrase[step%phrase.length];
+      if(n>=0) pluck(sc[n],nextT,beat*2.4,.16);
+      if(step%8===0) pluck(sc[0]/2,nextT,beat*5,.12);        /* soft bass bell */
+      if(step%4===2) pluck(sc[4]/1,nextT+beat/2,beat*1.5,.05);/* sparkle */
+      nextT+=beat;step++;
+    }
+  },150);
+}
+document.getElementById('mute').onclick=function(){
+  muted=!muted;this.textContent=muted?'🔇':'🔊';
+  if(master)master.gain.setTargetAtTime(muted?0:.55,ctx.currentTime,.1);
+  if(fileAudio)fileAudio.muted=muted;
+};
+document.getElementById('start').onclick=()=>{
+  startMusic();
+  document.getElementById('start').classList.add('hide');
+  setTimeout(play,700);
+};
+
+/* ---------- falling petals / sparkles ---------- */
+const cv=document.getElementById('fx'),cx=cv.getContext('2d');let W,H,P=[];
+function rs(){W=cv.width=innerWidth;H=cv.height=innerHeight;}rs();addEventListener('resize',rs);
+const cols=['#ff9f1c','#ffbf3c','#f4c95d','#ff6b35','#ffe08a'];
+for(let i=0;i<55;i++)P.push({x:Math.random()*W,y:Math.random()*H,r:3+Math.random()*7,
+  vy:.4+Math.random()*1.1,vx:(Math.random()-.5)*.6,a:Math.random()*6,va:(Math.random()-.5)*.04,c:cols[i%cols.length],o:.3+Math.random()*.6});
+(function loop(){
+  cx.clearRect(0,0,W,H);
+  P.forEach(p=>{
+    p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.4;p.a+=p.va;
+    if(p.y>H+10){p.y=-10;p.x=Math.random()*W;}
+    cx.save();cx.translate(p.x,p.y);cx.rotate(p.a);cx.globalAlpha=p.o;cx.fillStyle=p.c;
+    cx.beginPath();cx.ellipse(0,0,p.r,p.r*.55,0,0,6.283);cx.fill();cx.restore();
+  });
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
